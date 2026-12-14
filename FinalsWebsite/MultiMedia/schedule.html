@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html>
+	<head>
+	    <meta name="description" content="My Multimedia Webpage">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	    
+	    <link rel="preload" href="../common/MaterialSymbolsSharp.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+	    
+		<title>Piamonte</title>
+		
+		<link rel="stylesheet" href="../common/style.css">
+		<script defer src="../common/themeswitcher.js"></script>
+		<style>
+		    table {
+		        width: 100%;
+		        table-layout: fixed;
+		    }
+		    th, td {
+		        padding: 0.5rem;
+		    }
+		    th {
+		        background: var(--color-primary);
+	            color: var(--color-on-primary);
+		    }
+		    td {
+		        background: var(--color-surface-container-high);
+	            color: var(--color-on-surface);
+		    }
+		    td:first-child {
+		        /*background: var(--color-surface-container-highest);*/
+		        background: var(--color-primary-container);
+	            color: var(--color-on-primary-container);
+		    }
+		    tr:nth-child(even) > td:not(:first-child){
+		        background: var(--color-surface-container-highest);
+		    }
+		
+		    div.section{
+		        width: 66rem;
+		    }
+		    h1.section_label{
+		        width: 66rem;
+		    }
+		</style>
+	</head>
+	
+	<body>
+	    <nav>
+	        <a href="../activities.html" class="nav-link"><span class="material-symbols">arrow_back</span></a>
+	        <h1>My Multimedia Webpage</h1>
+	        
+	        <ul>
+	            <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="material-symbols">library_music</span><span class="icon-label">My Playlist</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="top10s.html" class="nav-link">
+                        <span class="material-symbols">leaderboard</span><span class="icon-label">Top 10s</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="schedule.html" class="nav-link">
+                        <span class="material-symbols">calendar_today</span><span class="icon-label">Weekly Schedule</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="register.html" class="nav-link">
+                        <span class="material-symbols">account_circle</span><span class="icon-label">Register</span>
+                    </a>
+                </li>
+	        </ul>
+	    </nav>
+	
+	    <h1 class="section_label" id="top_songs_label"> <span class="material-symbols">calendar_today</span> Weekly Schedule </h1>
+		<div class="section" style="text-align: start;">
+		    <table>
+		        <tr>
+		            <th> Time </th>
+		            <th> Mon </th>
+		            <th> Tue </th>
+		            <th> Wed </th>
+		            <th> Thu </th>
+		            <th> Fri </th>
+		            <th> Sat </th>
+		            <th> Sun </th>
+		        </tr>
+		        <tr>
+		            <td> 6:00am </td>
+		            <td> Wake up </td>
+		            <td> Wake up </td>
+		            <td></td>
+		            <td> Wake up </td>
+		            <td></td>
+		            <td></td>
+		            <td></td>
+		        </tr>
+		        <tr>
+		            <td> 7:00am </td>
+		            <td> Breakfast </td>
+		            <td> Breakfast </td>
+		            <td></td>
+		            <td> Breakfast </td>
+		            <td></td>
+		            <td></td>
+		            <td></td>
+		        </tr>
+		        <tr>
+		            <td> 7:30am </td>
+		            <td> Shower </td>
+		            <td> Shower </td>
+		            <td></td>
+		            <td> Shower </td>
+		            <td></td>
+		            <td></td>
+		            <td></td>
+		        </tr>
+		        <tr>
+		            <td> 8:00am </td>
+		            <td> Drive to college </td>
+		            <td> Drive to college </td>
+		            <td></td>
+		            <td> Drive to college  </td>
+		            <td> Wake up  </td>
+		            <td></td>
+		            <td></td>
+		        </tr>
+		        <tr>
+		            <td> 9:00am </td>
+		            <td></td>
+		            <td> Onsite class </td>
+		            <td></td>
+		            <td> Onsite class </td>
+		            <td> Online class and Breakfast</td>
+		            <td></td>
+		            <td></td>
+		        </tr>
+		        <tr>
+		            <td> 10:00am </td>
+		            <td> Onsite class </td>
+		            <td></td>
+		            <td></td>
+		            <td></td>
+		            <td></td>
+		            <td></td>
+		            <td></td>
+		        </tr>
+		        <tr>
+		            <td> 11:00am </td>
+		            <td></td>
+		            <td></td>
+		            <td> Wake up </td>
+		            <td></td>
+		            <td></td>
+		            <td> Wake up </td>
+		            <td> Wake up </td>
+		        </tr>
+		        <tr>
+		            <td> 12:00pm </td>
+		            <td> Lunch </td>
+		            <td> Lunch </td>
+		            <td> Lunch </td>
+		            <td> Lunch </td>
+		            <td> Lunch </td>
+		            <td> Lunch </td>
+		            <td> Lunch </td>
+		        </tr>
+		        <tr>
+		            <td> 12:30am </td>
+		            <td></td>
+		            <td></td>
+		            <td> Shower </td>
+		            <td></td>
+		            <td></td>
+		            <td> Shower </td>
+		            <td> Shower </td>
+		        </tr>
+		        <tr>
+		            <td> 3:00pm </td>
+		            <td> Lab (Go home when done) </td>
+		            <td> Go home </td>
+		            <td></td>
+		            <td> Go home  </td>
+		            <td> Shower (after OC) </td>
+		            <td></td>
+		            <td></td>
+		        </tr>
+		        <tr>
+		            <td> 8:00pm </td>
+		            <td> Dinner </td>
+		            <td> Dinner </td>
+		            <td> Dinner </td>
+		            <td> Dinner </td>
+		            <td> Dinner </td>
+		            <td> Dinner </td>
+		            <td> Dinner </td>
+		        </tr>
+		        <tr>
+		            <td> 10:30am </td>
+		            <td> Sleep </td>
+		            <td></td>
+		            <td> Sleep </td>
+		            <td> Sleep </td>
+		            <td></td>
+		            <td></td>
+		            <td> Sleep </td>
+		        </tr>
+		        <tr>
+		            <td> 11:30pm </td>
+		            <td></td>
+		            <td> Sleep </td>
+		            <td></td>
+		            <td></td>
+		            <td> Sleep </td>
+		            <td> Sleep </td>
+		            <td></td>
+		        </tr>
+		    </table>
+		</div>
+		
+		
+	</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta name="description" content="My Personal Home Page">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+        
+        <link rel="preload" href="common/MaterialSymbolsSharp.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+        
+        <title>Piamonte</title>
+        
+        <link rel="stylesheet" href="common/style.css">
+        <script defer src="common/themeswitcher.js"></script>
+        <style>
+            #the-good-stuff {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+                width: 100%;
+                padding-inline: 48px;
+                column-gap: 24px;
+                padding-top: 36px;
+                margin-top: 64px;
+            }
+            a {
+                text-decoration: none;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .activity-card{
+                width: 100%;
+                height: 100%;
+                background: var(--color-surface-container-low);
+                color: var(--color-on-surface);
+                border-radius: 25px;
+                box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.4);
+                overflow-x: hidden;
+                transition: all 0.3s ease;
+                position: relative;
+                animation: genesis 0.6s calc(var(--stagger)*0.1s) ease both;
+            }
+            @keyframes genesis {
+                from {
+                    opacity: 0;
+                    translate: 0 100%;
+                }
+                
+                to {
+                    opacity: 1;
+                    translate: 0;
+                }
+                
+            }
+            .activity-card::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                aspect-ratio: 1/1;
+                background: rgba(from var(--color-primary) r g b / 0.01);
+                border-top-right-radius: inherit;
+                border-top-left-radius: inherit;
+                box-shadow: inset 0 0 50px rgba(from var(--color-on-primary) r g b / 0.25);
+            }
+            .activity-card > img {
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
+                /*border: 2px solid var(--color-outline);
+                border-top-right-radius: inherit;
+                border-top-left-radius: inherit;*/
+                
+            }
+            .activity-card > *:not(img) {
+                padding-inline: 12px;
+            }
+            a:nth-child(odd) > .activity-card:hover {
+                transform: scale(1.1) rotate(5deg);
+                background: var(--color-primary-container);
+                color: var(--color-on-primary-container);
+                z-index: 2;
+            }
+            a:nth-child(even) > .activity-card:hover {
+                transform: scale(1.1) rotate(-5deg);
+                background: var(--color-primary-container);
+                color: var(--color-on-primary-container);
+                z-index: 2;
+            }
+        </style>
+        
+        <script>
+            /*document.addEventListener("DOMContentLoaded", (event) => {
+                const header = document.getElementById("collapsing-header");
+                const toolbar = document.querySelector("#collapsing-header > nav");
+                const title = document.querySelector("#collapsing-header > nav > h1");
+                window.addEventListener('scroll', () => {
+                    header.style.height = `${Math.max(315 - window.scrollY, 64)}px`;
+                    toolbar.style.background = `rgba(from var(--color-surface-container-high) r g b /${Math.min(Math.max((window.scrollY - 201) / 50, 0), 1)})`;
+                    title.style.fontSize = `${Math.max(45 - (window.scrollY/251) * (45 - 22), 22)}px`;
+                    title.style.marginBottom = `${Math.min(22 + (window.scrollY/251) * (36 - 22), 36)}px`;
+                });
+            });*/
+        </script>
+    </head>
+    
+    <body>
+        <div style="view-transition-name: collapsing-header; position: fixed; top: 0; z-index:10;">
+        <nav>
+            <h1>Activities</h1>
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="material-symbols">home</span><span class="icon-label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="nav-link">
+                        <span class="material-symbols">account_circle</span><span class="icon-label">Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="activities.html" class="nav-link">
+                        <span class="material-symbols">grid_view</span><span class="icon-label">Activities</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        </div>
+        <div id="the-good-stuff">
+            <a href="HomePage/infosong.html">
+            <div class="activity-card" style="--stagger: 0">
+                <img src="thumbs/1.png"/>
+                <h3>Activity 1</h3>
+                <h1>Personal Info and Song Lyrics</h1>
+                <p>
+                    Some of my personal information and favorite song lyrics!
+                </p>
+            </div>
+            </a>
+            
+            <a href="HomePage/index.html">
+            <div class="activity-card" style="--stagger: 1">
+                <img src="thumbs/2.png"/>
+                <h3> Activity 2 </h3>
+                <h1> Home Page and Poem </h1>
+                <p>
+                    A short introduction about me, my skills, and a short poem made of my name with pictures!
+                </p>
+            </div>
+            </a>
+            
+            <a href="MultiMedia/index.html">
+            <div class="activity-card" style="--stagger: 2">
+                <img src="thumbs/3.png"/>
+                <h3> Activity 3 </h3>
+                <h1> Complete Multimedia Website </h1>
+                <p>
+                    Get to know my top 10s, my weekly schedule, and play some of my favorite music!
+                </p>
+            </div>
+            </a>
+            
+            <a href="index.html">
+            <div class="activity-card" style="--stagger: 3">
+                <img src="thumbs/4.png"/>
+                <h3> Activity 4 </h3>
+                <h1> Final Homepage </h1>
+                <p>
+                    Everything put together! My profile, and my previous activity projects! This is the website 
+                    you are currently seeing!
+                </p>
+            </div>
+            </a>
+        </div>
+    </body>
+</html>

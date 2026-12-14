@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta name="description" content="My Personal Home Page">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+        
+        <link rel="preload" href="common/MaterialSymbolsSharp.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+        
+        <title>Piamonte</title>
+        
+        <link rel="stylesheet" href="common/style.css">
+        <script defer src="common/themeswitcher.js"></script>
+        <style>
+            #collapsing-header {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+            }
+            #profile {
+                display: flex;
+                flex-direction: column;
+                width: auto;
+                margin-inline: 48px;
+                /*padding-inline: 48px;*/
+                padding: 0;
+                margin-bottom: 0;
+            } 
+            #profile-content {
+                padding-inline: 48px;
+                padding-bottom: 24px;
+                display: flex;
+                flex-direction: column;
+            }   
+            .section_label {
+                margin: 0 48px 6px 48px;
+                width: auto;
+            }
+            #banner-container {
+                overflow-y: hidden;
+                width: 100%;
+                height: 180px;
+                border-top-left-radius: inherit;
+                border-top-right-radius: inherit;
+            }
+            #banner-container > img {
+                width: 100%;
+                animation: parallax-shift linear both;
+                animation-timeline: scroll(root block);
+                animation-range: 0 100vh;
+                height: 150%;
+                object-fit: cover;
+                object-position: 50% 30%;
+                position: relative;
+                bottom: 50%;
+            }
+            @keyframes parallax-shift {
+                from { transform: translateY(0%); }
+                to   { transform: translateY(50%); }
+            }
+            #info {
+                display: flex;
+                flex-direction: column;
+            }
+            #info h1 {
+                margin-block: 12px;
+            }
+            #info p {
+                margin-block: 4px;
+                display: flex;
+                align-items: center;
+            }
+            #info .material-symbols {
+                /*top: 0.238em;*/
+                margin-right: 12px;
+            }
+            #info > img {
+                height: 120px;
+                width: 120px;
+                border-radius: 120px;
+                margin-right: 12px;
+                border: 4px solid var(--color-surface-container-highest);
+                margin-top: -60px;
+                z-index: 1;
+            }
+            #tabs {
+                display: flex;
+                padding: 0;
+                border-top: 1px solid var(--color-outline-variant);
+                border-bottom: 1px solid var(--color-outline-variant);
+                position: sticky;
+                top: 64px;
+                background: var(--color-surface-container-low);
+                z-index: 9;
+            }
+            #tabs > li {
+                list-style: none;
+                padding-right: 36px;
+                font-size: 16px;
+                padding-block: 12px;
+                transition: color 0.3s ease;
+                display: flex;
+            }
+            #tabs > li:not(:first-child)::before {
+                /*border-right: 1px solid var(--color-outline-variant);*/
+                content: '';
+                height: 100%;
+                width: 1px;
+                margin-right: 8px;
+                background: var(--color-outline-variant);
+            }
+            #tabs > li > a {
+                text-decoration: none;
+                color: inherit;
+            }
+            #tabs > li.insideof{
+                color: var(--color-primary);
+            }
+            #tab-underline {
+                height: 2px;
+                width: 1px;
+                background: var(--color-primary);
+                bottom: 0;
+                align-self: end;
+                transform-origin: top left;
+                transition: transform 0.3s ease;
+            }
+            #tab-contents {
+                overflow-x: auto;
+                overflow-y: hidden;
+                display: flex;
+                scroll-snap-type: x mandatory;
+                scroll-behavior: smooth;
+                transition: height 0.3s ease;
+            }
+            #tab-contents > div {
+                flex: 0 0 100%;
+                /*padding-inline: 120px;*/
+                scroll-snap-align: start;
+                scroll-margin-top: 80px;           
+                height: fit-content;
+                overflow-x: hidden;
+                display: flex;
+            }
+            #tab-contents > div > div {
+                width: 100%;
+                max-width: 848px;
+                margin-inline: auto;
+            }
+            #my-video > div {
+                display: flex;
+                flex-direction: column;
+            }
+            #my-video > div > h1 {
+                margin-bottom: 0px;
+            }
+            video {
+                max-width: 100%;
+                width: 100%;
+                height: 100%;
+                /*height: max-content;*/
+                max-height: 75vh;
+                /*aspect-ratio: 4/3;*/
+                background: black;
+                margin-inline: auto;
+                background: var(--color-surface-container-low);
+            }
+            #photo-album > div{
+                display: grid;
+                gap: 12px;
+                grid-template-columns: repeat(4, 1fr);
+            }
+            #photo-album > div > img {
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
+                transition: all 0.3s ease;
+            }
+            #photo-album > div > img:hover {
+                transform: scale(1.15);
+                z-index: 2;
+            }
+            
+            
+            #controls {
+                /*padding: 12px 24px 1px 24px;
+                background: var(--color-surface);
+                border-radius: 2rem;
+                margin-top: 1rem;*/
+                display: flex;
+                flex-direction: column;
+                max-width: 512px;
+                margin-inline: auto;
+            }
+            
+            
+            #controls button {
+                font-size: 24px;
+                padding: 8px;
+                aspect-ratio: 1/1;
+                border-radius: 100%;
+                line-height: 32px;
+                border: none;
+                background: var(--color-secondary);
+                color: var(--color-on-secondary);
+            }
+            
+            #controls #buttongroup {
+                display: flex;
+                justify-content: center;
+                gap: 36px;
+            }
+            
+            #controls button .material-symbols{
+                font-variation-settings: 'FILL' 1;
+            }
+            
+            #controls #progressgroup {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                padding: 0;
+                gap: 12px;
+            }
+            
+            .selected {
+                background: var(--color-primary-container);
+                color: var(--color-on-primary-container);
+            }
+        
+            #plList{
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: fill;
+                overflow-y: auto;
+            }
+            #plList > li{
+                /*list-style: none;*/
+                display: flex;
+                align-items: center;
+                height: 24px;
+                padding: 20px 12px 20px 12px;
+                border-radius: 24px;
+                transition: background 0.3s ease;
+            } 
+            #plList > li::before {
+                content: 'headphones';
+                font-family: 'Material Symbols';
+                margin-right: 6px;
+                font-size: 18px;
+            }
+            #plList > li:hover:not(.selected){
+                background: var(--color-surface-container-highest);
+                color: var(--color-on-surface);
+            }
+            #plList > li > div {
+                display: flex;
+                flex-direction: column;
+            }
+            #plList > li > div > span:first-child {
+                font-weight: bold;
+            }
+            #plList > li > div > span:last-child {
+                color: var(--color-on-surface-variant);
+                font-size: 0.67rem;
+            }
+            #plList > li.selected > div > span:last-child {
+                color: var(--color-on-primary-container);
+            }
+            #plList > li > svg {
+                margin-left: auto;
+                color: var(--color-on-primary-container);
+                display: none;
+            }
+            #plList > li.selected > svg {
+                display: initial;
+            }
+            hr {
+                margin-block: 12px;
+            }
+            
+            input {
+                accent-color: var(--color-secondary);
+                flex-grow: 1;
+            }
+            
+            
+            #image-dialog {
+                width: 100vw;
+                height: 100vh;
+                border: none;     
+                background: none;
+                opacity: 0;
+                transform: translateY(10px) scale(0.96);
+                border: none;
+                overflow: hidden;
+                overscroll-behavior: contain;
+                transition:
+                    opacity 0.3s ease,
+                    transform 0.3s ease,
+                    overlay 0.3s ease allow-discrete,
+                    display 0.3s ease allow-discrete;
+            }
+            #image-dialog::backdrop {
+                background: rgba(0 0 0 / 0.75);
+                overscroll-behavior: contain;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+            #image-dialog[open]::backdrop {
+                opacity: 1;
+            }
+            #image-dialog[open] {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                display: flex;
+            }
+            @starting-style {
+                #image-dialog[open] {
+                    opacity: 0;
+                    transform: translateY(15px) scale(0.96);
+                }
+                #image-dialog[open]::backdrop {
+                    opacity: 0;
+                }
+            }
+
+            #image-dialog > img{
+                width: 67%;
+                margin: auto auto;
+            }
+            #image-dialog > button{
+                background: none;
+                position: fixed;
+                font-size: 24px;
+                width: 48px;
+                height: 48px;
+                border: none;
+                outline: none;
+                color: white;
+            }
+            
+            #quote {
+                margin-inline: 48px;
+                width: auto;
+                background: var(--color-primary-container);
+                color: var(--color-on-primary-container);
+                font-family: cursive;
+                font-size: 20px;
+                display: flex;
+                justify-content: center;
+                
+                
+            }
+            @keyframes goin {
+                0% {
+                    opacity: 0;
+                    transform: translateY(100%);
+                }
+                
+                100% {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            #quote > p {
+                text-align: end;
+                
+                animation: goin 0.6s ease both;
+                animation-trigger: --t play-forwards play-backwards;
+                timeline-trigger-name: --t;
+                timeline-trigger-source: view();
+                timeline-trigger-activation-range: entry 50% exit 100%;
+            }
+        </style>
+        
+        <script>
+            // Ah shit, here we go again
+            const sources = [
+                {
+                    src: 'MultiMedia/songs/Given Up.mp3',
+                    title: 'Given Up',
+                    artist: 'Linkin Park',    
+                },
+                {
+                    src: 'MultiMedia/songs/Fake Plastic Trees.mp3', 
+                    title: 'Fake Plastic Trees',
+                    artist: 'Radiohead',
+                },
+                {
+                    src: 'Multimedia/songs/Show Me How To Live.mp3', 
+                    title: 'Show Me How To Live',
+                    artist: 'Audioslave',
+                },
+                {
+                    src: 'MultiMedia/songs/Burden In My Hand.mp3', 
+                    title: 'Burden In My Hand',
+                    artist: 'Soundgarden',
+                },
+                {
+                    src: 'Multimedia/songs/About A Girl.mp3', 
+                    title: 'About A Girl',
+                    artist: 'Nirvana',
+                },
+            ];
+            
+            
+            
+            document.addEventListener("DOMContentLoaded", (event) => {
+                const photoAlbum = document.getElementById('photo-album');
+                const photoDialog = document.getElementById('image-dialog');
+                const closeDialog = document.getElementById('close-img-dialog');
+                const dialogImage = photoDialog.querySelector('img');
+                
+                closeDialog.addEventListener('click', () => {
+                    photoDialog.close();
+                });
+                
+                for(photo of photoAlbum.querySelectorAll('img')){
+                    photo.addEventListener('click', (event) => {
+                        dialogImage.src = event.target.src;
+                        photoDialog.showModal();
+                    });
+                }
+                
+                const tabsContainer = document.getElementById("tabs");
+                const tabs = document.querySelectorAll("#tabs > li");
+                const tabContentContainer = document.getElementById("tab-contents");
+                const tabContents = document.querySelectorAll('#tab-contents > div');
+                const tabMap = new Map();
+                const tabUnderline = document.getElementById("tab-underline");
+                //const underlineInitialRect = tabUnderline.getBoundingClientRect();
+                
+                let userClickedTab = undefined;
+               
+                const intersectionObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {         
+                        if(entry.isIntersecting){
+                            if(userClickedTab != undefined) {
+                                if(tabMap.get(`#${entry.target.id}`) == userClickedTab) {
+                                
+                                    userClickedTab = undefined;
+                                    tabContentContainer.style.height = `${entry.target.getBoundingClientRect().height}px`;
+                                }
+                                return;
+                            }
+                            const boundingRect = entry.target.getBoundingClientRect();
+                            tabContentContainer.style.height = `${entry.target.getBoundingClientRect().height}px`;
+                            //console.log(`#${entry.target.id}`);
+                            //tabMap.get(`#${entry.target.id}`)?.click();
+                            openTab(tabMap.get(`#${entry.target.id}`));
+                        }
+                    });
+                }, {root: tabContentContainer, threshold: 0.5, rootMargin: '100% 0px 100% 0px'})
+                
+                tabs.forEach(tab => {
+                    tabMap.set(tab.querySelector('a').getAttribute('href'), tab);
+                    //console.log(tab.querySelector('a').getAttribute('href'));
+                    tab.addEventListener('click', event => {
+                        userClickedTab = tab;
+                        openTab(tab);
+                    });
+                });
+                
+                const openTab = (tab) => {
+                    tabs.forEach(other => other.className = '');
+                    tab.className = 'insideof';
+                        
+                    //const tabRect = tab.getBoundingClientRect();
+                    
+                    //tabUnderline.style.transform = `translateX(${tabRect.x - underlineInitialRect.x}px) scaleX(${tabRect.width * 0.75})`;
+                    tabUnderline.style.transform = `translateX(${tab.offsetLeft - tabUnderline.offsetLeft}px) scaleX(${tab.offsetWidth * 0.75})`;
+                }
+                
+                /*console.log(tabMap);*/
+                tabContents.forEach(tabContent => intersectionObserver.observe(tabContent));
+                const list = document.getElementById('plList');
+                const audioPlayer = document.getElementById('audioplayer');
+                const seekSlider = document.getElementById('seek-slider');
+                const playPause = document.getElementById('playpause');
+                const skipPrev = document.getElementById('skip-prev');
+                const skipNext = document.getElementById('skip-next');
+                const txtprog = document.getElementById('txtprog');
+                const txtlen = document.getElementById('txtlen');
+                
+                let listLis = [];
+                
+                for(source of sources){
+                    const text = document.createElement('div');
+                    const title = document.createElement('span');
+                    title.innerText = source.title;
+                    const artist = document.createElement('span');
+                    artist.innerText = source.artist;
+                    
+                    
+                    text.append(title, artist);
+                    const li = document.createElement('li');
+                    
+                    
+                    const xmlns = 'http://www.w3.org/2000/svg';
+                    const waveform = document.createElementNS(xmlns, 'svg');
+                    waveform.setAttribute('width', '24');
+                    waveform.setAttribute('height', '24');
+                    const src = document.createElementNS(xmlns, 'use');
+                    src.setAttribute('href', '#waveform');
+                    waveform.appendChild(src);
+                    //waveform.src = 'waveform.svg';
+                    
+                    li.append(text, waveform);
+                    list.append(li);
+                    
+                    listLis.push(li);
+                }
+                
+                let currentIndex;
+                let previousClick;
+                
+                let seeking = false;
+                
+                list.addEventListener('click', (event) => {
+                    const clickedItem = event.target.closest('li');
+                    
+                    if (clickedItem && list.contains(clickedItem)) {                      
+                        const index = listLis.indexOf(clickedItem);
+                        
+                        
+                        loadSong(index);
+                    }
+                });
+                
+                const loadSong = (index) => {
+                    currentIndex = index;
+                    
+                    const clickedItem = listLis[index];
+                    if(previousClick) previousClick.className = '';
+                    clickedItem.className = 'selected';
+                    previousClick = clickedItem;
+                        
+                    const source = sources[index];
+                    if(audioPlayer){
+                        audioPlayer.pause();
+                        audioPlayer.load();
+                        audioPlayer.removeEventListener('loadedmetadata', onMetadata);
+                        audioPlayer.removeEventListener('timeupdate', onTimeUpdate);
+                        audioPlayer.removeEventListener('ended', onEnd);
+                    } 
+                    audioPlayer.src = source.src;
+                    /*fetch(source.src)
+                        .then(response => response.blob())
+                        .then(blob => audioPlayer.src = URL.createObjectURL(blob));*/
+                    
+                    audioPlayer.addEventListener('loadedmetadata', onMetadata);
+                    audioPlayer.addEventListener('timeupdate', onTimeUpdate);
+                    audioPlayer.addEventListener('ended', onEnd);
+                    audioPlayer.load();
+                    audioPlayer.play();            
+                    playpause.querySelector('span').textContent = 'pause';
+                    seekSlider.value = 0;
+                        
+                }
+                
+                const onMetadata = () => {
+                    //const len = Math.floor(sources[currentIndex].length);
+                    const len = Math.floor(audioPlayer.duration);
+                    seekSlider.max = len;
+                    txtlen.textContent = formatTime(len);
+                    
+                };
+                
+                const onTimeUpdate = () => {
+                    const time = Math.floor(audioPlayer.currentTime);
+                    if(!seeking){
+                        seekSlider.value = time;
+                        txtprog.textContent = formatTime(time);
+                    }
+                };
+                
+                const onEnd = () => {
+                    if(currentIndex < sources.length - 1){
+                        loadSong(currentIndex + 1);
+                    }else{
+                        playpause.querySelector('span').textContent = 'replay';
+                    }
+                }
+                
+                playPause.addEventListener('click', () => {
+                    if(audioPlayer.ended) return loadSong(currentIndex = 0);
+                    
+                    
+                    if(audioPlayer && audioPlayer.paused){
+                        audioPlayer.play();
+                        playpause.querySelector('span').textContent = 'pause';
+                    }else{
+                        audioPlayer.pause();
+                        playpause.querySelector('span').textContent = 'play_arrow';
+                    }
+                });
+                
+                skipPrev.addEventListener('click', () => {
+                    if(!audioPlayer) return;
+                    
+                    if(audioPlayer.currentTime < 1 && currentIndex > 0){
+                        loadSong(currentIndex - 1);
+                    }else{
+                        const wasEnded = audioPlayer.ended;
+                        audioPlayer.currentTime = 0;
+                        if(wasEnded) {
+                            audioPlayer.play();
+                            playpause.querySelector('span').textContent = 'pause';
+                        }
+                    }
+                });
+                
+                skipNext.addEventListener('click', () => {
+                    if(!audioPlayer) return;
+                    
+                    if(currentIndex < sources.length - 1){
+                        loadSong(currentIndex + 1);
+                    }else{
+                        audioPlayer.currentTime = seekSlider.max;
+                    }
+                });
+                
+                seekSlider.addEventListener('mousedown', () => seeking = true);
+                seekSlider.addEventListener('touchstart', () => seeking = true);
+                seekSlider.addEventListener('input', () => txtprog.textContent = formatTime(seekSlider.value));
+                seekSlider.addEventListener('change', () => {
+                    if(!audioPlayer) return;
+                    
+                    audioPlayer.currentTime = +seekSlider.value;
+                    
+                    seeking = false;
+                    //currentTimeLabel.textContent = formatTime(seekSlider.value);
+                });
+                
+                const formatTime = t => `${Math.floor(t / 60)}:${Math.floor(t % 60).toString().padStart(2, '0')}`;
+            });
+        </script>
+    </head>
+    
+    <body>
+        <div style="view-transition-name: collapsing-header; position: sticky; top: 0;" id="collapsing-header">
+        <nav>
+            <h1>Profile</h1>
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="material-symbols">home</span><span class="icon-label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="nav-link">
+                        <span class="material-symbols">account_circle</span><span class="icon-label">Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="activities.html" class="nav-link">
+                        <span class="material-symbols">grid_view</span><span class="icon-label">Activities</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        </div>  
+  
+        <h1 class="section_label"> <span class="material-symbols">account_circle</span> My Profile </h1>
+        <div id="profile" class="section">    
+            <div id="banner-container">
+                <img src="profile_banner.png">
+            </div>
+            <div id="profile-content">
+                <div id="info">
+                    <img src="ME.png"/>
+                    <h1> Aaron Paul G. Piamonte </h1>
+                    <p> <span class="material-symbols">calendar_today</span>1st year college </p>
+                    <p> <span class="material-symbols">display_group</span>UCOS 1-1 </p>
+                    <p> <span class="material-symbols">school</span>Emilio Aguinaldo College - Cavite </p>
+                </div>
+                <ul id="tabs">
+                    <li class="insideof">
+                        <a href="#my-video">My Video</a>
+                    </li>
+                    <li>
+                        <a href="#favorite-songs">Favorite Songs</a>
+                    </li>
+                    <li>
+                        <a href="#photo-album">Photo Album</a>
+                    </li>
+                    <div id="tab-underline"></div>
+                </ul>
+                <div id="tab-contents">
+                    <div id="my-video">
+                        <div>
+                            <h1> My Video </h1>   
+                            <p> 
+                                A short introduction and showcase of this website and my hobbies! <br/>
+                                Music: Mudvayne - Dig (vocal & guitar cover by me) 
+                            </p>
+                            <video controls poster="video_thumb.png">
+                                <source src="video.mp4"/>
+                            </video>
+                        </div>
+                    </div>
+                
+                    <div id="favorite-songs">
+                        <audio id="audioplayer">
+                        </audio>
+                        
+                        <svg style="display: none">
+                            <defs>
+                                <g id="waveform">
+                                    <path fill="currentColor" transform-origin="4 12" d="M3 6h2v12H3z">
+                                        <animateTransform attributeName="transform" begin="0.125s" dur="0.5s" type="scale" values="1 0.167;1 0.75; 1 0.167" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                    </path>
+                                    <path fill="currentColor" transform-origin="7 12" d="M7 6h2v12H7z">
+                                        <animateTransform attributeName="transform" begin="0s" dur="0.5s" type="scale" values="1 1;1 0.167; 1 1" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                    </path>
+                                    <path fill="currentColor" transform-origin="12 12" d="M11 6h2v12h-2z">
+                                        <animateTransform attributeName="transform" begin="0.5s" dur="0.5s" type="scale" values="1 0.5;1 1; 1 0.5" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                    </path>
+                                    <path fill="currentColor" transform-origin="16 12" d="M15 6h2v12h-2z">
+                                        <animateTransform attributeName="transform" begin="0s" dur="0.5s" type="scale" values="1 1;1 0.167; 1 1" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                    </path>
+                                    <path fill="currentColor" transform-origin="20 12" d="M19 6h2v12h-2z">
+                                        <animateTransform attributeName="transform" begin="0.125s" dur="0.5s" type="scale" values="1 0.167;1 0.75; 1 0.167" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                    </path>
+                                </g>
+                            </defs>
+                        </svg>
+                        <div>
+                            <ul id="plList">
+                                
+                            </ul>
+                            <hr/>
+                            <div id="controls">
+                                <div id="progressgroup">
+                                    <span id="txtprog">0:00</span>
+                                    <input type="range" id="seek-slider" max="100" value="0">
+                                    <span id="txtlen">0:00</span>
+                                </div>
+                                <div id="buttongroup">
+                                    <button id="skip-prev"><span class="material-symbols">skip_previous</span></button>
+                                    <button id="playpause"><span class="material-symbols">play_arrow</span></button>
+                                    <button id="skip-next"><span class="material-symbols">skip_next</span></button>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div id="photo-album">
+                        <div>
+                            <img src="photoalbum/1.png" style="transform-origin: top left;" loading="lazy"/>
+                            <img src="photoalbum/2.jpg" style="transform-origin: top center;" loading="lazy"/>
+                            <img src="photoalbum/3.png" style="transform-origin: top center;" loading="lazy"/>
+                            <img src="photoalbum/4.jpg" style="transform-origin: top right;" loading="lazy"/>
+                            <img src="photoalbum/5.jpg" style="transform-origin: bottom left;" loading="lazy"/>
+                            <img src="photoalbum/6.jpg" style="transform-origin: bottom center;" loading="lazy"/>
+                            <img src="photoalbum/7.png" style="transform-origin: bottom center;" loading="lazy"/>
+                            <img src="photoalbum/8.jpg" style="transform-origin: bottom right;" loading="lazy"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section" id="quote">
+            <p>
+                <q>Abandoning your uniqueness is equivalent to dying</q> <br/>
+                - Ryo Yamada, <cite>Bocchi The Rock!</cite>
+            </p>
+        </div>
+        <dialog id="image-dialog">
+            <button id="close-img-dialog"><span class="material-symbols">close</span></button>
+            <image src="bg.png"/>
+        </dialog>
+    </body>
+</html>

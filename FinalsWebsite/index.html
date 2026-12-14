@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta name="description" content="My Personal Home Page">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+        
+        <link rel="preload" href="common/MaterialSymbolsSharp.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+        
+        <title>Piamonte</title>
+        
+        <link rel="stylesheet" href="common/style.css">
+        <script defer src="common/themeswitcher.js"></script>
+        <style>
+            /*html {
+                scroll-snap-type: y mandatory;
+                scroll-padding-top: 64px;
+            } */
+            #collapsing-header {
+                position: sticky;
+                top: -251px;
+                height: 315px;
+                display: grid;
+                grid-template-rows: 1fr;
+                grid-template-columns: 1fr;
+                view-transition-name: collapsing-header;
+                z-index: 10;
+                &::after{
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4);
+                    opacity: 0;
+                    animation: shadow-fade linear both;
+                    animation-timeline: scroll(root block);
+                    animation-range: 187px 251px;
+                }
+                
+                /*scroll-snap-align: start;*/
+            }
+            @keyframes shadow-fade {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+            #collapsing-header > * {
+                grid-row: 1;
+                grid-column: 1;
+            }     
+            #bg-clip-container {
+                position: absolute;
+                overflow: clip;
+                inset: 0;
+                &::before {
+                    content: '';
+                    position: absolute;
+                    width: 100vw;
+                    height: 100%;
+                    display: flex;
+                    background: linear-gradient(
+                        black, 
+                        rgba(0 0 0 / 0.5625), 
+                        rgba(0 0 0 / 0.25), 
+                        rgba(0 0 0 / 0.0625), 
+                        rgba(0 0 0 / 0)
+                    ),
+                    linear-gradient( 
+                        rgba(0 0 0 / 0),
+                        rgba(0 0 0 / 0.0625), 
+                        rgba(0 0 0 / 0.25), 
+                        rgba(0 0 0 / 0.5625),                      
+                        black
+                    );
+                    background-attachment: fixed, scroll;
+                    background-size: 100% 120px;
+                    background-repeat: no-repeat;
+                    background-position-y: top, bottom;
+                    opacity: 50%;
+                }
+            }
+            .light #bg-clip-container::before {
+                opacity: 30%;
+            }
+            #collapsing-header > #bg-clip-container > img#background {
+                position: absolute;
+                width: 100vw;
+                height: 100%;
+                /*inset: 25% 0;*/
+                object-fit: cover;
+                object-position: 50% 50%;
+                z-index: -1;
+                view-transition-name: collapsing-header-img;
+                animation: parallax-shift linear both;
+                animation-timeline: scroll(root block);
+                animation-range: 0 315px;
+            }
+            @keyframes parallax-shift {
+                from { transform: translateY(0%); }
+                to   { transform: translateY(50%); }
+            }
+            ::view-transition-old(collapsing-header-img) {
+                animation: header-img-out 0.3s;
+            }
+
+            ::view-transition-new(collapsing-header-img)
+            ::view-transition-new(collapsing-header-bleed) {
+                animation: header-img-in 0.3s;
+            }
+            ::view-transition-group(nav-bar-title),
+            ::view-transition-group(nav-bar-icons){
+                z-index: 10;
+            }
+            @keyframes header-img-out {
+                from {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateY(-251px);
+                    opacity: 0;
+                }
+            }
+            @keyframes header-img-in {
+                from {
+                    /*transform: translateY(-50%);*/
+                    opacity: 0;
+                }
+                to {
+                    /*transform: translateY(0);*/
+                    opacity: 1;
+                }
+            }
+            #collapsing-header > nav {
+                height: 100%;
+                padding-block: 0;
+                box-shadow: none;
+                background: none;
+                animation: nav-change linear both;
+                animation-timeline: view(64px);
+                animation-range: cover calc(100% - 64px) cover 100%;
+                margin: 0;
+                /*view-transition-name: none;*/
+            }
+            @keyframes nav-change {
+                from {
+                    background: rgba(from var(--color-surface-container) r g b / 0);
+                    color: white;
+                }
+                to {
+                    background: var(--color-surface-container);
+                    color: var(--color-on-surface);
+                }
+            }
+            
+            nav > h1 {
+                align-self: end;
+                transform-origin: bottom left;
+                margin-bottom: 14px;    
+                animation: title-change linear both;
+                animation-timeline: scroll(root block);
+                animation-range: 0px 251px;
+            }
+            @keyframes title-change {
+                from { 
+                    transform: scale(1.61);
+                }
+                to { 
+                    transform: scale(1);
+                }
+            }
+            nav > ul {
+                align-self: start;
+                /*right: 0px;*/
+                margin-top: 8px;
+                position: sticky;
+                top: 8px;
+            }
+            
+            #about-me {
+                /*padding: 0;
+                corner-top-left-shape: scoop;
+                border-top-left-radius: 55px;*/
+            }
+            #pfp {
+                width: 100px;
+                height: 100px;
+                border-radius: 150px;
+                margin-right: 12px;
+                margin-bottom: 0px;
+                z-index: -1;
+                float: left;
+            }
+            
+            #the-good-stuff {
+                display: flex;
+                flex-direction: column;
+                /*scroll-snap-align: start;*/
+                &::before {
+                    content:'';
+                    width:100%;
+                    height: 400px;
+                    background: linear-gradient(
+                        var(--color-primary-fixed), 
+                        rgba(from var(--color-primary-fixed) r g b / 0.5625), 
+                        rgba(from var(--color-primary-fixed) r g b / 0.25), 
+                        rgba(from var(--color-primary-fixed) r g b / 0.0625), 
+                        rgba(from var(--color-primary-fixed) r g b / 0)
+                    );
+                    transform-origin: top left;
+                    position: absolute;
+                    z-index: 1;
+                    animation: bleed-fade linear both;
+                    animation-timeline: scroll(root block);
+                    animation-range: 128px 231px;
+                    view-transition-name: collapsing-header-bleed;
+                }
+            }
+            
+            @keyframes bleed-fade {
+                from {
+                    opacity: 0.2;
+                }
+                to {
+                    opacity: 0;
+                }
+            }
+            
+            .section, .section_label {
+                animation: goin 0.6s ease both;
+                animation-trigger: --t play-forwards play-backwards;
+                timeline-trigger-name: --t;
+                timeline-trigger-source: view();
+                timeline-trigger-activation-range: entry 50% exit 200%;
+            }
+            
+            .section > h1 {
+                display: flex;
+                align-items: center;
+            }
+            @keyframes goin {
+                0% {
+                    opacity: 0;
+                    transform: translateX(100%);
+                }
+                
+                100% {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+        </style>
+        
+        <script>
+            /*document.addEventListener("DOMContentLoaded", (event) => {
+                const header = document.getElementById("collapsing-header");
+                const toolbar = document.querySelector("#collapsing-header > nav");
+                const title = document.querySelector("#collapsing-header > nav > h1");
+                window.addEventListener('scroll', () => {
+                    header.style.height = `${Math.max(315 - window.scrollY, 64)}px`;
+                    toolbar.style.background = `rgba(from var(--color-surface-container-high) r g b /${Math.min(Math.max((window.scrollY - 201) / 50, 0), 1)})`;
+                    title.style.fontSize = `${Math.max(45 - (window.scrollY/251) * (45 - 22), 22)}px`;
+                    title.style.marginBottom = `${Math.min(22 + (window.scrollY/251) * (36 - 22), 36)}px`;
+                });
+            });*/
+        </script>
+    </head>
+    
+    <body>
+        <div id="collapsing-header">
+        <div id="bg-clip-container"/>
+            <img src="profile_banner.png" id="background"/>
+        </div>
+        <nav>
+            <h1>My Personal Website</h1>
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="material-symbols">home</span><span class="icon-label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="nav-link">
+                        <span class="material-symbols">account_circle</span><span class="icon-label">Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="activities.html" class="nav-link">
+                        <span class="material-symbols">grid_view</span><span class="icon-label">Activities</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        
+        </div>
+        
+        
+        <div id="the-good-stuff">
+            <h1 class="section_label" style="animation: none"> <span class="material-symbols">account_circle</span> About Me </h1>
+            <div class="section" id="about-me" style="animation: none; text-align: justify;">   
+                <p>
+                    <img src="ME.png" id="pfp"/> 
+                    <h2> Hello! </h2>
+                    <p>
+                        Welcome to my website! I am a passionate programmer, designer, and musician.
+                        I am currently studying Computer Science at Emilio Aguinaldo College - Cavite.
+                        I love being able to create things with my own hands, figuring out and solving 
+                        problems, coming up with my own ideas, and learning new things. <br/><br/>
+                        I hope I can inspire you much like others have inspired me!
+                    </p>
+                </p>
+            </div>
+            
+            <h1 class="section_label"> <span class="material-symbols">design_services</span> Skills </h1>
+            <div class="section-group">
+            <div class="section">
+                <h1> <span class="material-symbols">data_object</span>Programming </h1>
+                <p>
+                    I mainly code in Java and Javascript, but I can also code in C/C++, Python, and I also recently learned Kotlin.
+                </p>
+            </div>
+            <div class="section">
+                <h1> <span class="material-symbols">language</span>Web Development </h1>
+                <p>
+                    I can create beautiful, functional, and interactive websites using HTML, CSS, and Javascript.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h1> <span class="material-symbols">web</span> UI Design </h1>
+                <p>
+                    I can create clean, beautiful, and functional user interfaces. Like what you are seeing right now!
+                </p>
+            </div>
+            
+            <div class="section">
+                <h1> <span class="material-symbols">music_note_2</span> Guitar </h1>
+                <p>
+                    I can play guitar. I can play both electric and acoustic, and both rhythm and lead.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h1> <span class="material-symbols">mic_external_on</span>Singing </h1>
+                <p>
+                    I can both sing and do metal screams.
+                </p>
+            </div>  
+
+            <div class="section">
+                <h1> <span class="material-symbols">instant_mix</span>Music Production </h1>
+                <p>
+                    I can record, produce, mix, and master music. As well as writing songs.
+                </p>
+            </div>  
+            </div>
+        </div>
+    </body>
+</html>

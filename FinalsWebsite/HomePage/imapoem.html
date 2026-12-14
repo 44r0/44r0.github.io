@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html>
+	<head>
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+	    <link rel="preload" href="../common/MaterialSymbolsSharp.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+	    
+		<title>Piamonte</title>
+		
+		<link rel="stylesheet" href="../common/style.css">
+		<script defer src="../common/themeswitcher.js"></script>
+		<style>
+		    #poem h2{
+		        display: inline;
+		        margin-right: 2rem;
+		    }
+		
+		    #poem img {
+		        width: 100%;
+		    }
+		
+		    /* Container that hides the scrollbar */
+            .carousel-wrapper {
+              max-width: 100%;
+              margin: 0 auto;
+              position: relative;
+              
+            }
+            
+            /* The scroll container */
+            .carousel {
+                display: flex;
+                overflow-x: auto;
+                scroll-behavior: smooth;
+                overflow-y: hidden;
+              
+                /* Core Snap Features */
+                scroll-snap-type: x mandatory; 
+                
+                /* Hide scrollbar for Chrome, Safari and Opera */
+                &::-webkit-scrollbar {
+                  display: none;
+                }
+                /* Hide scrollbar for IE, Edge and Firefox */
+                -ms-overflow-style: none;  
+                scrollbar-width: none;  
+            }
+            
+            /* Individual Slides */
+            .carousel-slide {
+                flex: 0 0 100%; /* Each slide takes full width */
+                height: 350px;
+                display: grid;
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr;
+                align-items: center;
+                justify-content: center;
+              
+                /* Snap alignment */
+                scroll-snap-align: center; 
+                margin: 0 1rem 0 1rem;
+            }
+            
+            .carousel-slide > * {
+                grid-column: 1;
+                grid-row: 1;
+            }
+            
+            .carousel-slide > img{
+                position: relative;
+                left: 0;
+                height: 350px;
+                object-fit: cover;
+            }
+            
+            .carousel-label{
+                position: relative;
+                left: 0;
+                top: 0;
+                z-index: 2;   
+                background: rgb(from var(--color-primary-fixed) r g b / 0.75);
+                padding: 0 1rem 0 1rem;
+                margin-top: 1rem;
+                margin-left: 1rem;
+                border-radius: 3rem;
+                height: 3rem;
+                align-self: start;
+                justify-self: start;
+                color: var(--color-on-primary-fixed);
+                display: flex;
+                align-items: center;
+            }
+            #carousel-nav{
+                margin: 0;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                overflow-x: auto;
+                overflow-y: hidden;
+                height: 24px;
+                width: 100%;
+                justify-content: space-between;
+                margin: 1rem 0rem 1rem 0rem;
+                padding: 1rem 3rem 1rem 3rem;
+                background: var(--color-surface-dim);
+                border-radius: 2rem;
+            }
+            #carousel-nav > li{
+                list-style: none;
+                display: flex;
+                align-items: center;
+                height: 24px;
+                background: var(--color-primary-container);
+                color: var(--color-on-primary-container);
+                border-radius: 1rem;
+                
+                
+            }
+            #carousel-nav > li > a{
+                text-decoration: none;
+                padding: 0 1em 0 1em;
+                color: var(--color-on-surface);
+            }
+		</style>
+	</head>
+	
+	<body>
+	    <nav>
+	        <a href="../activities.html" class="nav-link"><span class="material-symbols">arrow_back</span></a>
+	        <h1>My Personal Webpage</h1>
+	        
+	        <ul>
+	            <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="material-symbols">home</span><span class="icon-label">Home</span>
+                    </a>
+                </li>
+	            <li>
+                    <a href="infosong.html#personal_info_label" class="nav-link">
+                        <span class="material-symbols">account_circle</span><span class="icon-label">Personal Information</span>
+                    </a>
+                </li>
+	            <li>
+                    <a href="infosong.html#favorite_lyrics_label" class="nav-link">
+                        <span class="material-symbols">music_note_2</span><span class="icon-label">Song Lyrics</span>
+                    </a>
+                </li>
+            	<li>
+                    <a href="imapoem.html" class="nav-link">
+                        <span class="material-symbols">menu_book</span><span class="icon-label">I am a poem</span>
+                    </a>
+                </li>
+	        </ul>
+	    </nav>
+	    
+	    <h1 class="section_label" id="poem_label"><span class="material-symbols">menu_book</span> I am a Poem </h1>
+		<div class="section" id="poem" style="text-align: justify;">
+		    <div class="carousel-container">
+		        <div class="carousel">
+		            <div class="carousel-slide" id="poem1">      
+		                <img src="images/first.jpg" alt="first"/>
+	                	<div class="carousel-label"><h2>A</h2> A mind, so curious and wild</div>
+		            </div>
+		    
+		            <div class="carousel-slide" id="poem2">
+		                <img src="images/second.jpg" alt="second"/>
+		                <div class="carousel-label"><h2>A</h2> Artistry, logic combined </div>
+		            </div>
+		    
+		            <div class="carousel-slide" id="poem3">		                
+		                <img src="images/third.jpg" alt="third"/>
+		                <div class="carousel-label"><h2>R</h2> Rather dedicated to seek</div>
+		            </div>
+		            <div class="carousel-slide" id="poem4">
+		                <img src="images/fourth.jpg" alt="fourth"/>
+		                <div class="carousel-label"><h2>O</h2> Out new skills to my streak</div>
+		            </div>
+		    
+		            <div class="carousel-slide" id="poem5">
+		                <img src="images/fifth.jpg" alt="fifth"/>
+		                <div class="carousel-label"><h2>N</h2> Night and day, always look high </div>
+		            </div>
+		        </div>
+		    </div>
+		
+		    <ul id="carousel-nav">
+                <li><a href="#poem1">A</a></li>
+                <li><a href="#poem2">A</a></li>
+                <li><a href="#poem3">R</a></li>
+                <li><a href="#poem4">O</a></li>
+                <li><a href="#poem5">N</a></li>
+            </ul>
+		    
+		    <h2> Full Poem: </h2>
+		    <p> A mind, so curious and wild </p>
+		    <p> Artistry, logic combined <p>
+		    <p> Rather dedicated to seek </p>
+		    <p> Out new skills to my streak </p>
+		    <p> Night and day, always look high </p>
+		</div>
+	</body>
+</html>

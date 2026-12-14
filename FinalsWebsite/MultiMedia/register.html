@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html>
+	<head>
+	    <meta name="description" content="My Multimedia Webpage">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	    
+	    <link rel="preload" href="../common/MaterialSymbolsSharp.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+	    
+		<title>Piamonte</title>
+		
+		<link rel="stylesheet" href="../common/style.css">
+		<script defer src="../common/themeswitcher.js"></script>
+		<style>
+		    .input-style{
+		        font-family: inherit;
+		        background: var(--color-surface-container-highest);
+		        border: none;
+		        border-bottom: 1px solid var(--color-outline);
+		        color: var(--color-on-surface);
+		        height: 3rem;
+		        padding-inline: 16px;
+		        padding-block: 8px;
+		        width: 100%;
+	        	-webkit-tap-highlight-color: transparent;
+	            caret-color: var(--color-primary);
+	            transition: border-bottom 150ms ease;
+	            border-radius: 5px 5px 0 0;
+	            margin-bottom: 20px;
+	            margin-top: 3px;
+		    }
+		    textarea.input-style {
+		        height: 15em;
+		        resize: none;
+		    }
+		    *::placeholder {
+		        font-family: monospace;
+		    }
+		    select.input-style{
+		        font-family: inherit;
+		        appearance: none;
+		        background-image:
+                    linear-gradient(45deg, transparent 50%, var(--color-outline) 50%),
+                    linear-gradient(135deg, var(--color-outline) 50%, transparent 50%),
+                    linear-gradient(to right, var(--color-outline-variant), var(--color-outline-variant));
+                background-position:
+                    calc(100% - 20px) calc(50%),
+                    calc(100% - 15px) calc(50%),
+                    calc(100% - 16px - 20px) 0.5em;
+                background-size:
+                    5px 5px,
+                    5px 5px,
+                    1px calc(100% - 1.0em);
+                background-repeat: no-repeat;
+		    }
+		    select.input-style:focus {
+		        background-image:
+                    linear-gradient(45deg, transparent 50%, var(--color-primary) 50%),
+                    linear-gradient(135deg, var(--color-primary) 50%, transparent 50%),
+                    linear-gradient(to right, var(--color-primary), var(--color-primary));
+		    }
+		    
+		    .input-style:focus-within {
+		        outline: none;
+		        border-bottom: 2px solid var(--color-primary);
+		    }
+		    form {
+		        display: flex;
+		        flex-direction: column;
+		        
+		    }
+		    label {
+		        transition: color 150ms ease;
+		    }
+		    label:has(+.input-style:focus-within){
+                color: var(--color-primary);
+            }
+            .input-style:user-invalid, .input-style:has(>:user-invalid) {
+                border-bottom: 1px solid var(--color-error);
+            }
+            .input-style:user-invalid:focus-within, .input-style:has(>:user-invalid):focus-within {
+                border-bottom: 2px solid var(--color-error);
+            }
+            label:has(+.input-style:user-invalid, +.input-style > :user-invalid){
+                color: var(--color-error);
+            }
+            
+            label:has(+:required, +*>:required)::after {
+                content: '*';
+                padding-inline: 6px;
+                color: var(--color-error);
+            }
+		    div.section {
+		        padding-block: 1.5rem;
+		    }
+		    #password-container{
+		        display: flex;
+		        width: 100%;
+		        align-items: center;
+		        margin-bottom: 20px;
+		        margin-top: 3px;
+		        padding-right: 0px;
+		    }
+		    #password-container > input{
+		        background: none;
+		        border: none;
+		        &:focus{
+		            outline:none;
+		        }
+		        color: inherit;
+		        justify-self: fill;
+		        width: auto;
+		        flex-grow: 1;
+		        margin: 0;
+		    }
+		    #password-container > button {	        
+		        height: 3rem;
+		        padding: 16px;
+		        border-radius: 5px;
+		        background: none;
+		        font-size: 1rem;
+		        background: none;
+		        color: var(--color-on-surface);
+		    }
+		    /*
+		    input:focus::placeholder {
+		        position: absolute;
+		        top: 0;
+		    }*/
+		    button {
+		        border: none;
+		        height: 40px;
+		        padding-inline: 16px;
+		        border-radius: 40px;
+		        font-family: inherit;
+		    }
+		    button.filled-button {
+		        background: var(--color-primary);
+		        color: var(--color-on-primary);
+		    }
+		    button.tonal-button {
+		        background: var(--color-surface-container);
+		        color: var(--color-on-surface);
+		    }
+		    .buttongroup {
+		        display: flex;
+		        justify-content: end;
+		        gap: 8px;
+		    }
+		</style>
+		
+		<script>
+		    document.addEventListener("DOMContentLoaded", (event) => {
+		        const toggleVisible = document.getElementById('toggle-visible');
+		        const password = document.getElementById('password');
+		        
+		        toggleVisible.addEventListener('click', () => {
+		            if(password.type == 'password') {
+		                toggleVisible.innerText = 'visibility';
+		                password.type = 'text';
+		            }else{
+		                toggleVisible.innerText = 'visibility_off';
+		                password.type = 'password';
+		            }
+                });
+		    });
+		    
+		</script>
+	</head>
+	
+	<body>
+	    <nav>
+	        <a href="../activities.html" class="nav-link"><span class="material-symbols">arrow_back</span></a>
+	        <h1>My Multimedia Webpage</h1>
+	        
+	        <ul>
+	            <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="material-symbols">library_music</span><span class="icon-label">My Playlist</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="top10s.html" class="nav-link">
+                        <span class="material-symbols">leaderboard</span><span class="icon-label">Top 10s</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="schedule.html" class="nav-link">
+                        <span class="material-symbols">calendar_today</span><span class="icon-label">Weekly Schedule</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="register.html" class="nav-link">
+                        <span class="material-symbols">account_circle</span><span class="icon-label">Register</span>
+                    </a>
+                </li>
+	        </ul>
+	    </nav>
+	
+	    <h1 class="section_label" id="top_songs_label"> <span class="material-symbols">account_circle</span> Register </h1>
+		<div class="section" style="text-align: start;">
+		    <form action="index.html" method="POST">
+		        <label for="name">Name</label>
+		        <input type="name" name="name" id="name" placeholder="Name" class="input-style" required/>
+		        
+		        <label for="email">Email</label>
+		        <input type="email" name="email" id="email" placeholder="Email" class="input-style" required/>
+		    
+		        <label for="password">Password</label>
+		        <div id="password-container" class="input-style">
+                    <input type="password" name="password" id="password" placeholder="Password" autocomplete="new-password" required/>
+                    <button class="material-symbols" id="toggle-visible" type="button">visibility_off</button>
+                </div>
+		        
+		        <label for="age">Age</label>
+		        <input type="number" name="age" id="age" placeholder="Age" class="input-style" required/>
+		        
+		        <label for="gender">Gender</label>
+		        <select id="gender" name="gender" class="input-style" required>
+		            <option value="" selected disabled hidden>Select your gender...</option>
+		            <option> Male </option>
+		            <option> Female </option>
+		            <option> Other </option>
+		            <option> Rather not say </option>
+		        </select>
+		        
+		        <label for="message">Message</label>
+		        <textarea name="message" id="message" class="input-style" placeholder="Message"></textarea>
+		        
+		        <div class="buttongroup">
+		            <button type="reset" class="tonal-button">Reset</button>
+		            <button type="submit" class="filled-button">Submit</button>
+		        </div>
+		    </form>
+		</div>
+		
+		
+	</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta name="description" content="My Multimedia Webpage">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+        
+        <link rel="preload" href="../common/MaterialSymbolsSharp.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+        
+        <title>Piamonte</title>
+        
+        <link rel="stylesheet" href="../common/style.css">
+        <script defer src="../common/themeswitcher.js"></script>
+        <style>
+            
+            body {
+                display: grid;
+                grid-template-rows: auto 1fr;
+            }        
+            #player-container {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                padding: 1rem 2rem 2rem 2rem;
+                gap: 1rem;
+            }
+          
+        
+            #player {
+                width: 45vw;
+                display: flex;
+                flex-direction: column;
+                padding: 1rem 2rem 2rem 2rem;
+                margin: 0;
+                /*transform: scale(0.0);*/
+                display: none;
+                align-items: start;
+                transform-origin: top left;
+                /*view-transition-name: player;*/
+            }
+            
+            
+            #playlist-container {
+                width: 33rem;
+                display: flex;
+                flex-direction: column;
+                margin: 0;
+                gap: 1rem;
+            }
+            
+            .selected {
+                background: var(--color-primary-container);
+                color: var(--color-on-primary-container);
+            }
+        
+            #plList{
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: fill;
+                overflow-y: auto;
+                height: 100%;
+                
+            }
+            #plList > li{
+                list-style: none;
+                display: flex;
+                align-items: center;
+                height: 24px;
+                padding: 20px 12px 20px 12px;
+                border-radius: 24px;
+                transition: background 0.3s ease;
+            } 
+            
+            #plList > li:hover:not(.selected){
+                background: var(--color-surface-container-highest);
+                color: var(--color-on-surface);
+            }
+            #plList > li > div {
+                display: flex;
+                flex-direction: column;
+            }
+            #plList > li > .material-symbols {
+                font-size: 1.15rem;
+                padding-right: 8;
+            }
+            #plList > li > div > span:first-child {
+                font-weight: bold;
+            }
+            #plList > li > div > span:last-child {
+                color: var(--color-on-surface-variant);
+                font-size: 0.67rem;
+            }
+            #plList > li.selected > div > span:last-child {
+                color: var(--color-on-primary-container);
+            }
+            #plList > li > svg {
+                margin-left: auto;
+                position: relative;
+                color: var(--color-on-primary-container);
+                display: none;
+            }
+            #plList > li.selected > svg {
+                display: initial;
+            }
+            
+            video {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16/9;
+                background: black;
+                border-radius: 12px;
+                margin-top: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            #controls {
+                /*padding: 12px 24px 1px 24px;
+                background: var(--color-surface);
+                border-radius: 2rem;
+                margin-top: 1rem;*/
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            
+            #controls button {
+                font-size: 24px;
+                padding: 12px;
+                aspect-ratio: 1/1;
+                border-radius: 100%;
+                border: none;
+                background: var(--color-secondary);
+                color: var(--color-on-secondary);
+            }
+            
+            #controls #buttongroup {
+                display: flex;
+                justify-content: center;
+                gap: 36px;
+            }
+            
+            #controls button .material-symbols{
+                font-variation-settings: 'FILL' 1;
+            }
+            
+            #controls #progressgroup {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                padding: 1rem 0 1rem 0;
+                gap: 12px;
+            }
+            
+            input {
+                accent-color: var(--color-secondary);
+                flex-grow: 1;
+            }
+            html:active-view-transition-type(playerappear){
+                #playlist-container {    
+                    view-transition-name: playlist-container;
+                }
+                #player {
+                    view-transition-name: player;
+                }
+                
+                
+            }
+            @keyframes scale-in {
+                from {
+                    transform: translate(50%) scaleX(0);
+                }
+                to {
+                    transform: translate(0) scaleY(1);
+                }
+            }
+            ::view-transition-old(player),
+            ::view-transition-new(player) {
+                animation: 300ms ease 150ms both scale-in;
+            } 
+            /*
+            #player-container > .section {
+                margin: 0;
+            }
+            
+            #player-container > div > * {
+                justify-self: fill;
+                width: 100%;
+                margin: 0;
+            }*/
+        </style>
+        
+        <script>
+            const sources = [
+                {
+                    // mp3 files can't be seeked on Android for some reason :(
+                    src: 'songs/Given Up.mp3',
+                    art: 'songs/Minutes_to_Midnight_cover.jpg',
+                    type: 'audio',
+                    title: 'Given Up',
+                    artist: 'Linkin Park',    
+                },
+                {
+                    src: 'songs/About A Girl.mp3', 
+                    art: 'songs/Nirvana-Bleach.jpg',
+                    type: 'audio',
+                    title: 'About A Girl',
+                    artist: 'Nirvana',
+                },
+                {
+                    src: 'videos/Soundgarden - Black Hole Sun.mp4', 
+                    type: 'video',
+                    title: 'Black Hole Sun',
+                    artist: 'Soundgarden',
+                },
+                {
+                    src: 'videos/Radiohead - Just.mp4', 
+                    type: 'video',
+                    title: 'Just',
+                    artist: 'Radiohead',
+                },
+            ];
+            
+            
+            
+            document.addEventListener("DOMContentLoaded", (event) => {
+                const list = document.getElementById('plList');
+                const player = document.getElementById('player');
+                const audioplayer = document.getElementById('audioplayer');
+                const videoplayer = document.getElementById('videoplayer');
+                const seekSlider = document.getElementById('seek-slider');
+                const playPause = document.getElementById('playpause');
+                const skipPrev = document.getElementById('skip-prev');
+                const skipNext = document.getElementById('skip-next');
+                const songTitle = document.getElementById('song-title');
+                const songArtist = document.getElementById('song-artist');
+                const txtprog = document.getElementById('txtprog');
+                const txtlen = document.getElementById('txtlen');
+                
+                let listLis = [];
+                
+                for(source of sources){
+                    const text = document.createElement('div');
+                    const title = document.createElement('span');
+                    title.innerText = source.title;
+                    const artist = document.createElement('span');
+                    artist.innerText = source.artist;
+                    
+                    
+                    text.append(title, artist);
+                    const li = document.createElement('li');
+                    
+                    const icon = document.createElement('span');
+                    icon.textContent = (source.type == 'audio') ? 'headphones' : 'videocam';
+                    icon.className = 'material-symbols';
+                    
+                    const xmlns = 'http://www.w3.org/2000/svg';
+                    const waveform = document.createElementNS(xmlns, 'svg');
+                    waveform.setAttribute('width', '24');
+                    waveform.setAttribute('height', '24');
+                    const src = document.createElementNS(xmlns, 'use');
+                    src.setAttribute('href', '#waveform');
+                    waveform.appendChild(src);
+                    //waveform.src = 'waveform.svg';
+                    
+                    li.append(icon, text, waveform);
+                    list.append(li);
+                    
+                    listLis.push(li);
+                }
+                
+                let currentIndex;
+                let usingPlayer;
+                let previousClick;
+                
+                let seeking = false;
+                let playerShowing = false;
+                
+                list.addEventListener('click', (event) => {
+                    const clickedItem = event.target.closest('li');
+                    
+                    if (clickedItem && list.contains(clickedItem)) {
+                        
+                        if(!playerShowing){
+                            playerShowing = true;
+                            document.startViewTransition({
+                                update(){
+                                    player.style = 'display: flex;';
+                                },
+                                types: ['playerappear']
+                            });
+                        }
+                        
+                        const index = listLis.indexOf(clickedItem);
+                        
+                        
+                        loadSong(index);
+                    }
+                });
+                
+                const loadSong = (index) => {
+                    currentIndex = index;
+                    
+                    const clickedItem = listLis[index];
+                    if(previousClick) previousClick.className = '';
+                    clickedItem.className = 'selected';
+                    previousClick = clickedItem;
+                        
+                    const source = sources[index];
+                    if(usingPlayer){
+                        usingPlayer.pause();
+                        usingPlayer.load();
+                        usingPlayer.removeEventListener('loadedmetadata', onMetadata);
+                        usingPlayer.removeEventListener('timeupdate', onTimeUpdate);
+                        usingPlayer.removeEventListener('ended', onEnd);
+                    } 
+                    if(source.type == 'audio'){ 
+                        usingPlayer = audioplayer;
+                        videoplayer.poster = source.art;
+                    }else{
+                        videoplayer.poster = 'placeholder_art.png';
+                        usingPlayer = videoplayer;
+                    }
+                    usingPlayer.src = source.src;
+                    /*fetch(source.src)
+                        .then(response => response.blob())
+                        .then(blob => usingPlayer.src = URL.createObjectURL(blob));*/
+                    
+                    usingPlayer.addEventListener('loadedmetadata', onMetadata);
+                    usingPlayer.addEventListener('timeupdate', onTimeUpdate);
+                    usingPlayer.addEventListener('ended', onEnd);
+                    usingPlayer.load();
+                    usingPlayer.play();            
+                    playpause.querySelector('span').textContent = 'pause';
+                    seekSlider.value = 0;
+                        
+                    songTitle.textContent = source.title;
+                    songArtist.textContent = source.artist;
+                }
+                
+                const onMetadata = () => {
+                    //const len = Math.floor(sources[currentIndex].length);
+                    const len = Math.floor(usingPlayer.duration);
+                    seekSlider.max = len;
+                    txtlen.textContent = formatTime(len);
+                    
+                };
+                
+                const onTimeUpdate = () => {
+                    const time = Math.floor(usingPlayer.currentTime);
+                    if(!seeking){
+                        seekSlider.value = time;
+                        txtprog.textContent = formatTime(time);
+                    }
+                };
+                
+                const onEnd = () => {
+                    if(currentIndex < sources.length - 1){
+                        loadSong(currentIndex + 1);
+                    }else{
+                        playpause.querySelector('span').textContent = 'replay';
+                    }
+                }
+                
+                playPause.addEventListener('click', () => {
+                    if(usingPlayer.ended) return loadSong(currentIndex = 0);
+                    
+                    
+                    if(usingPlayer && usingPlayer.paused){
+                        usingPlayer.play();
+                        playpause.querySelector('span').textContent = 'pause';
+                    }else{
+                        usingPlayer.pause();
+                        playpause.querySelector('span').textContent = 'play_arrow';
+                    }
+                });
+                
+                skipPrev.addEventListener('click', () => {
+                    if(!usingPlayer) return;
+                    
+                    if(usingPlayer.currentTime < 1 && currentIndex > 0){
+                        loadSong(currentIndex - 1);
+                    }else{
+                        const wasEnded = usingPlayer.ended;
+                        usingPlayer.currentTime = 0;
+                        if(wasEnded) {
+                            usingPlayer.play();
+                            playpause.querySelector('span').textContent = 'pause';
+                        }
+                    }
+                });
+                
+                skipNext.addEventListener('click', () => {
+                    if(!usingPlayer) return;
+                    
+                    if(currentIndex < sources.length - 1){
+                        loadSong(currentIndex + 1);
+                    }else{
+                        usingPlayer.currentTime = seekSlider.max;
+                    }
+                });
+                
+                seekSlider.addEventListener('mousedown', () => seeking = true);
+                seekSlider.addEventListener('touchstart', () => seeking = true);
+                seekSlider.addEventListener('input', () => txtprog.textContent = formatTime(seekSlider.value));
+                seekSlider.addEventListener('change', () => {
+                    if(!usingPlayer) return;
+                    
+                    usingPlayer.currentTime = +seekSlider.value;
+                    
+                    seeking = false;
+                    //currentTimeLabel.textContent = formatTime(seekSlider.value);
+                });
+                
+                const formatTime = t => `${Math.floor(t / 60)}:${Math.floor(t % 60).toString().padStart(2, '0')}`;
+            });
+        </script>
+    </head>
+    
+    <body>
+        <nav>
+	        <a href="../activities.html" class="nav-link"><span class="material-symbols">arrow_back</span></a>
+	        <h1>My Multimedia Webpage</h1>
+	        
+	        <ul>
+	            <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="material-symbols">library_music</span><span class="icon-label">My Playlist</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="top10s.html" class="nav-link">
+                        <span class="material-symbols">leaderboard</span><span class="icon-label">Top 10s</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="schedule.html" class="nav-link">
+                        <span class="material-symbols">calendar_today</span><span class="icon-label">Weekly Schedule</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="register.html" class="nav-link">
+                        <span class="material-symbols">account_circle</span><span class="icon-label">Register</span>
+                    </a>
+                </li>
+	        </ul>
+	    </nav>
+        <div id="player-container">
+            <div class="section" id="player" style="text-align: start;">
+                <audio id="audioplayer">
+                </audio>
+                
+                <video id="videoplayer" poster="placeholder_art.png">
+                </video>
+    
+                
+                <h1 style="margin: 0" id="song-title"> Title </h1>
+                <p style="margin: 0; color: var(--color-on-surface-variant);" id="song-artist"> Artist </p>
+                
+                <div id="controls">
+                    <div id="progressgroup">
+                        <span id="txtprog">0:00</span>
+                        <input type="range" id="seek-slider" max="100" value="0">
+                        <span id="txtlen">0:00</span>
+                    </div>
+                    <div id="buttongroup">
+                        <button id="skip-prev"><span class="material-symbols">skip_previous</span></button>
+                        <button id="playpause"><span class="material-symbols">play_arrow</span></button>
+                        <button id="skip-next"><span class="material-symbols">skip_next</span></button>
+                    </div>
+                    
+                </div>
+            </div>
+            <div id="playlist-container">
+                <h1 class="section_label" id="playlist_label" style="width: 100%; margin: 0;"> 
+                    <span class="material-symbols">library_music</span> My Playlist 
+                </h1>
+                <div class="section" id="playlist" style="width: 100%; text-align: start; margin: 0;">
+                    <svg style="display: none">
+                        <defs>
+                            <g id="waveform">
+                                <path fill="currentColor" transform-origin="4 12" d="M3 6h2v12H3z">
+                                    <animateTransform attributeName="transform" begin="0.125s" dur="0.5s" type="scale" values="1 0.167;1 0.75; 1 0.167" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                </path>
+                                <path fill="currentColor" transform-origin="7 12" d="M7 6h2v12H7z">
+                                    <animateTransform attributeName="transform" begin="0s" dur="0.5s" type="scale" values="1 1;1 0.167; 1 1" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                </path>
+                                <path fill="currentColor" transform-origin="12 12" d="M11 6h2v12h-2z">
+                                    <animateTransform attributeName="transform" begin="0.5s" dur="0.5s" type="scale" values="1 0.5;1 1; 1 0.5" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                </path>
+                                <path fill="currentColor" transform-origin="16 12" d="M15 6h2v12h-2z">
+                                    <animateTransform attributeName="transform" begin="0s" dur="0.5s" type="scale" values="1 1;1 0.167; 1 1" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                </path>
+                                <path fill="currentColor" transform-origin="20 12" d="M19 6h2v12h-2z">
+                                    <animateTransform attributeName="transform" begin="0.125s" dur="0.5s" type="scale" values="1 0.167;1 0.75; 1 0.167" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.5; 1" keySplines="0.54 0 0.46 1; 0.54 0 0.46 1"/>
+                                </path>
+                            </g>
+                        </defs>
+                    </svg>
+                    <ul id="plList">
+                    <ul>
+                </div>  
+            </div>
+        </div>
+    </body>
+</html>
